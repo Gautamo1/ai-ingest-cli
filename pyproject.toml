@@ -1,0 +1,61 @@
+[project]
+name = "month-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { email = "kumargautam802108@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+month-1 = "month_1:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # Pyflakes (unused imports, undefined variables)
+    "I",    # isort (import sorting)
+    "B",    # flake8-bugbear (catches subtle bugs and anti-patterns)
+    "UP",   # pyupgrade (upgrades syntax to Python 3.12+ idioms)
+    "RUF",  # Ruff-specific checks (including unused noqa directives)
+]
+ignore = [
+    "E501", # Defer line length to `ruff format`
+]
+
+# Permit auto-fixing when running `ruff check --fix`
+fixable = ["ALL"]
+
+[tool.ruff.lint.flake8-bugbear]
+# Treat custom immutable wrapper types like typing.Annotated or FastAPI's Depends/Query as safe defaults
+extend-immutable-calls = []
+
+[tool.ruff.lint.pyupgrade]
+# Keep runtime typing.Tuple / typing.List imports only if needed for dynamic runtime inspection
+keep-runtime-typing = false
+
+[tool.ruff.lint.isort]
+known-first-party = ["month_1"] # Replace with your package folder name inside src/
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
