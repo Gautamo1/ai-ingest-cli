@@ -1,5 +1,5 @@
 [project]
-name = "month-1"
+name = "ai_ingest_cli"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -53,7 +53,7 @@ extend-immutable-calls = []
 keep-runtime-typing = false
 
 [tool.ruff.lint.isort]
-known-first-party = ["month_1"] # Replace with your package folder name inside src/
+known-first-party = ["ai_ingest_cli"] # Replace with your package folder name inside src/
 
 [tool.ruff.format]
 quote-style = "double"
